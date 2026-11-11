@@ -1,16 +1,149 @@
 <!doctype html>
 <html lang="ru">
-  <head>
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Тренажерный зал</title>
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/app.js" defer></script>
-  </head>
-  <body>
-    <main>
-      <h1>Тренажерный зал</h1>
-      <p>Каркас проекта готов к разработке.</p>
+</head>
+
+<body>
+    <header>
+        <a href="#home" aria-label="Тренажерный зал, главная">
+            <span>Тренажерный зал</span>
+        </a>
+        <nav aria-label="Основная навигация">
+            <a href="#account">Аккаунт</a>
+            <a href="#parameters">Параметры</a>
+            <a href="#my-plan">Мой план</a>
+            <a href="#exercises">Упражнения</a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <h1>Персональный план тренировок</h1>
+
+        <section id="account" aria-labelledby="account-title">
+            <h2 id="account-title">Аккаунт</h2>
+            <div>
+                <form id="register-form">
+                    <h3>Регистрация</h3>
+                    <label for="register-email">Электронная почта</label>
+                    <input id="register-email" name="email" type="email" autocomplete="email" required>
+                    <label for="register-password">Пароль</label>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password"
+                        minlength="8" required>
+                    <button type="submit">Создать аккаунт</button>
+                </form>
+
+                <form id="login-form">
+                    <h3>Вход</h3>
+                    <label for="login-email">Электронная почта</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" required>
+                    <label for="login-password">Пароль</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    <button type="submit">Войти</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="parameters" aria-labelledby="parameters-title">
+            <h2 id="parameters-title">Параметры тренировок</h2>
+            <form id="profile-form">
+                <label for="age">Возраст</label>
+                <input id="age" name="age" type="number" min="1" max="120" required>
+
+                <label for="gender">Пол</label>
+                <select id="gender" name="gender" required>
+                    <option value="" selected disabled>Выберите пол</option>
+                    <option value="female">Женский</option>
+                    <option value="male">Мужской</option>
+                    <option value="other">Другой</option>
+                </select>
+
+                <label for="height">Рост, см</label>
+                <input id="height" name="heightCm" type="number" min="50" max="250" step="0.1" required>
+
+                <label for="weight">Вес, кг</label>
+                <input id="weight" name="weightKg" type="number" min="10" max="500" step="0.1" required>
+
+                <label for="goal">Цель</label>
+                <select id="goal" name="goal" required>
+                    <option value="" selected disabled>Выберите цель</option>
+                    <option value="maintain">Поддержание</option>
+                    <option value="lose_weight">Снижение веса</option>
+                    <option value="gain_muscle">Набор мышечной массы</option>
+                </select>
+                <p>Для пользователей младше 18 лет доступна только цель поддержания.</p>
+
+                <label for="level">Уровень подготовки</label>
+                <select id="level" name="trainingLevel" required>
+                    <option value="" selected disabled>Выберите уровень</option>
+                    <option value="beginner">Начальный</option>
+                    <option value="intermediate">Средний</option>
+                    <option value="advanced">Продвинутый</option>
+                </select>
+
+                <label for="workouts-per-week">Тренировок в неделю</label>
+                <input id="workouts-per-week" name="workoutsPerWeek" type="number" min="1" max="7" required>
+
+                <fieldset>
+                    <legend>Доступный инвентарь</legend>
+                    <label><input name="equipment" type="checkbox" value="none"> Без инвентаря</label>
+                    <label><input name="equipment" type="checkbox" value="dumbbells"> Гантели</label>
+                    <label><input name="equipment" type="checkbox" value="resistance_bands"> Резиновые ленты</label>
+                    <label><input name="equipment" type="checkbox" value="bench"> Скамья</label>
+                </fieldset>
+
+                <button type="submit">Сохранить параметры</button>
+            </form>
+        </section>
+
+        <section id="my-plan" aria-labelledby="my-plan-title">
+            <h2 id="my-plan-title">Мой план</h2>
+
+            <section aria-labelledby="workout-plan-title">
+                <h3 id="workout-plan-title">Тренировки на неделю</h3>
+                <p>План тренировок пока не сформирован.</p>
+            </section>
+
+            <section aria-labelledby="nutrition-title">
+                <h3 id="nutrition-title">Рацион и КБЖУ</h3>
+                <dl>
+                    <div>
+                        <dt>Калории</dt>
+                        <dd>— ккал</dd>
+                    </div>
+                    <div>
+                        <dt>Белки</dt>
+                        <dd>— г</dd>
+                    </div>
+                    <div>
+                        <dt>Жиры</dt>
+                        <dd>— г</dd>
+                    </div>
+                    <div>
+                        <dt>Углеводы</dt>
+                        <dd>— г</dd>
+                    </div>
+                </dl>
+                <p>Это не медицинская рекомендация. При болях и заболеваниях обратитесь к врачу.</p>
+            </section>
+
+            <p>Это не медицинская рекомендация. При болях и заболеваниях обратитесь к врачу.</p>
+        </section>
+
+        <section id="exercises" aria-labelledby="exercises-title">
+            <h2 id="exercises-title">Справочник упражнений</h2>
+            <p>Упражнения и описания техники будут загружаться из справочника.</p>
+        </section>
     </main>
-  </body>
+
+    <footer>
+        <p>Тренажерный зал</p>
+    </footer>
+</body>
+
 </html>
