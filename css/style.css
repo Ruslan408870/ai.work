@@ -497,3 +497,82 @@ input::placeholder {
         transition-duration: 0.01ms !important;
     }
 }
+/* 2.3 Выбор дня и запись на занятие */
+.day-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.day-tab {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.day-tab.is-active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+}
+
+.day-tab:focus-visible,
+.book-button:focus-visible {
+    outline: 2px solid #8da72e;
+    outline-offset: 1px;
+}
+
+.session--bookable {
+    grid-template-columns: 66px minmax(0, 1fr) auto;
+}
+
+.session-info .seats {
+    margin-top: 3px;
+    color: #536c19;
+    font-weight: 700;
+}
+
+.session-info .seats.is-full {
+    color: var(--orange);
+}
+
+.book-button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 0;
+    background: var(--green);
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.book-button:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.schedule-message {
+    min-height: 16px;
+    margin: 12px 0 0;
+    color: #536c19;
+    font-size: 11px;
+}
+/* 2.4 Ошибки записи */
+.book-button.is-unavailable {
+    background: var(--line);
+    color: var(--muted);
+}
+
+.schedule-message.is-error {
+    color: #b8482a;
+}
