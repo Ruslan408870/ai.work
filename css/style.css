@@ -567,3 +567,12 @@ input::placeholder {
     color: #536c19;
     font-size: 11px;
 }
+/* 2.4 Ошибки записи */
+.book-button.is-unavailable {
+    background: var(--line);
+    color: var(--muted);
+}
+
+.schedule-message.is-error {
+    color: #b8482a;
+}

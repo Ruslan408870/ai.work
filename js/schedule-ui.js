@@ -4,7 +4,13 @@
 const SHORT_DAY_NAMES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 // Тексты ошибок записи по коду (заполним в подзадаче 2.4).
-const ERROR_TEXTS = {};
+const ERROR_TEXTS = {
+    EMPTY_NAME: "Введите имя в поле «Как к тебе обращаться».",
+    ALREADY_BOOKED: "Вы уже записаны на это занятие.",
+    FULL: "Мест нет. Выберите другое время или день.",
+    PAST: "Это занятие уже прошло. Выберите другое.",
+    NOT_FOUND: "Занятие не найдено.",
+};
 
 const scheduleList = document.querySelector(".schedule-list");
 const scheduleCount = document.querySelector(".schedule-count");
@@ -70,7 +76,7 @@ function createSessionRow(session) {
     button.type = "button";
     button.className = "book-button";
     button.textContent = "Записаться";
-    button.disabled = freeSeats <= 0;
+    button.classList.toggle("is-unavailable", freeSeats <= 0 || isSessionPast(session));
     button.addEventListener("click", () => handleBookClick(session.id));
 
     row.append(time, info, button);
@@ -88,6 +94,7 @@ function handleBookClick(sessionId) {
     const clientName = clientNameInput ? clientNameInput.value : "";
     const result = bookSession(sessionId, clientName);
 
+    scheduleMessage.classList.toggle("is-error", !result.ok);
     if (!result.ok) {
         scheduleMessage.textContent = ERROR_TEXTS[result.code] || "Не удалось записаться на это занятие.";
         return;
