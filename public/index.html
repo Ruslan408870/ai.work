@@ -1,148 +1,161 @@
-<!doctype html>
+\<!doctype html>
 <html lang="ru">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Тренажерный зал</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/app.js" defer></script>
+    <title>Тренажёрный зал: расписание, КБЖУ и помощник</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <a href="#home" aria-label="Тренажерный зал, главная">
-            <span>Тренажерный зал</span>
-        </a>
-        <nav aria-label="Основная навигация">
-            <a href="#account">Аккаунт</a>
-            <a href="#parameters">Параметры</a>
-            <a href="#my-plan">Мой план</a>
+    <header class="topbar">
+        <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">Т</span> Форма<span class="dot">.</span></a>
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="#schedule">Расписание</a>
+            <a href="#plan">Мой план</a>
             <a href="#exercises">Упражнения</a>
+            <a href="#assistant">Помощник</a>
         </nav>
     </header>
 
     <main id="home">
-        <h1>Персональный план тренировок</h1>
+        <section class="intro">
+            <h1>Тренируйся в своём ритме</h1>
+            <p>Запишись на занятие, получи КБЖУ и программу тренировок под себя и задай вопрос спортивному помощнику.</p>
+        </section>
 
-        <section id="account" aria-labelledby="account-title">
-            <h2 id="account-title">Аккаунт</h2>
+        <!-- 1. Расписание и запись -->
+        <section class="two-cols" id="schedule" aria-labelledby="schedule-title">
+            <div id="booking">
+                <h2 id="schedule-title">Запись на занятие</h2>
+                <form id="booking-form">
+                    <label class="field" for="client-name">
+                        <span>Как к тебе обращаться</span>
+                        <input id="client-name" type="text" placeholder="Имя и фамилия" autocomplete="name">
+                    </label>
+                </form>
+                <h3>Мои записи</h3>
+                <ul id="my-bookings" class="bookings"></ul>
+            </div>
+
             <div>
-                <form id="register-form">
-                    <h3>Регистрация</h3>
-                    <label for="register-email">Электронная почта</label>
-                    <input id="register-email" name="email" type="email" autocomplete="email" required>
-                    <label for="register-password">Пароль</label>
-                    <input id="register-password" name="password" type="password" autocomplete="new-password"
-                        minlength="8" required>
-                    <button type="submit">Создать аккаунт</button>
-                </form>
-
-                <form id="login-form">
-                    <h3>Вход</h3>
-                    <label for="login-email">Электронная почта</label>
-                    <input id="login-email" name="email" type="email" autocomplete="email" required>
-                    <label for="login-password">Пароль</label>
-                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-                    <button type="submit">Войти</button>
-                </form>
+                <div class="row-between">
+                    <h2>Расписание</h2>
+                    <span id="schedule-count" class="muted"></span>
+                </div>
+                <div id="day-tabs" class="day-tabs" role="group" aria-label="Дни недели"></div>
+                <div id="schedule-list" role="list"></div>
+                <p id="schedule-message" class="message" role="status" aria-live="polite"></p>
             </div>
         </section>
 
-        <section id="parameters" aria-labelledby="parameters-title">
-            <h2 id="parameters-title">Параметры тренировок</h2>
-            <form id="profile-form">
-                <label for="age">Возраст</label>
-                <input id="age" name="age" type="number" min="1" max="120" required>
+        <!-- 2. Параметры, КБЖУ и программа. Расчёт обновляется сам при каждом выборе -->
+        <section class="two-cols" id="plan" aria-labelledby="plan-title">
+            <div>
+                <h2 id="plan-title">Параметры</h2>
+                <form id="profile-form" class="form-grid">
+                    <label class="field"><span>Возраст</span>
+                        <input name="age" type="number" min="1" max="120" required></label>
+                    <label class="field"><span>Рост, см</span>
+                        <input name="heightCm" type="number" min="50" max="250" step="0.1" required></label>
+                    <label class="field"><span>Вес, кг</span>
+                        <input name="weightKg" type="number" min="10" max="500" step="0.1" required></label>
 
-                <label for="gender">Пол</label>
-                <select id="gender" name="gender" required>
-                    <option value="" selected disabled>Выберите пол</option>
-                    <option value="female">Женский</option>
-                    <option value="male">Мужской</option>
-                    <option value="other">Другой</option>
-                </select>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-gender">
+                        <span id="l-gender" class="label">Пол</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="gender" value="male" required><span>Мужской</span></label>
+                            <label class="pill"><input type="radio" name="gender" value="female"><span>Женский</span></label>
+                            <label class="pill"><input type="radio" name="gender" value="other"><span>Другой</span></label>
+                        </div>
+                    </div>
 
-                <label for="height">Рост, см</label>
-                <input id="height" name="heightCm" type="number" min="50" max="250" step="0.1" required>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-goal">
+                        <span id="l-goal" class="label">Цель</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="goal" value="maintain" checked><span>Поддержание</span></label>
+                            <label class="pill"><input type="radio" name="goal" value="lose_weight"><span>Снижение веса</span></label>
+                            <label class="pill"><input type="radio" name="goal" value="gain_muscle"><span>Набор мышц</span></label>
+                        </div>
+                    </div>
+                    <p id="minor-note" class="hint wide" hidden>Для пользователей младше 18 лет доступна только цель «Поддержание», поэтому другие цели отключены.</p>
 
-                <label for="weight">Вес, кг</label>
-                <input id="weight" name="weightKg" type="number" min="10" max="500" step="0.1" required>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-level">
+                        <span id="l-level" class="label">Уровень подготовки</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="trainingLevel" value="beginner" checked><span>Начальный</span></label>
+                            <label class="pill"><input type="radio" name="trainingLevel" value="intermediate"><span>Средний</span></label>
+                            <label class="pill"><input type="radio" name="trainingLevel" value="advanced"><span>Продвинутый</span></label>
+                        </div>
+                    </div>
 
-                <label for="goal">Цель</label>
-                <select id="goal" name="goal" required>
-                    <option value="" selected disabled>Выберите цель</option>
-                    <option value="maintain">Поддержание</option>
-                    <option value="lose_weight">Снижение веса</option>
-                    <option value="gain_muscle">Набор мышечной массы</option>
-                </select>
-                <p>Для пользователей младше 18 лет доступна только цель поддержания.</p>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-days">
+                        <span id="l-days" class="label">Тренировок в неделю</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="1"><span>1</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="2"><span>2</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="3" checked><span>3</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="4"><span>4</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="5"><span>5</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="6"><span>6</span></label>
+                            <label class="pill"><input type="radio" name="workoutsPerWeek" value="7"><span>7</span></label>
+                        </div>
+                    </div>
 
-                <label for="level">Уровень подготовки</label>
-                <select id="level" name="trainingLevel" required>
-                    <option value="" selected disabled>Выберите уровень</option>
-                    <option value="beginner">Начальный</option>
-                    <option value="intermediate">Средний</option>
-                    <option value="advanced">Продвинутый</option>
-                </select>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-place">
+                        <span id="l-place" class="label">Где тренируешься</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="place" value="home" checked><span>Дома, без инвентаря</span></label>
+                            <label class="pill"><input type="radio" name="place" value="dumbbells"><span>Дома, с гантелями</span></label>
+                            <label class="pill"><input type="radio" name="place" value="gym"><span>В зале</span></label>
+                        </div>
+                    </div>
 
-                <label for="workouts-per-week">Тренировок в неделю</label>
-                <input id="workouts-per-week" name="workoutsPerWeek" type="number" min="1" max="7" required>
+                    <div class="field wide" role="radiogroup" aria-labelledby="l-method">
+                        <span id="l-method" class="label">Методика</span>
+                        <div class="choices">
+                            <label class="pill"><input type="radio" name="method" value="auto" checked><span>Подобрать автоматически</span></label>
+                            <label class="pill"><input type="radio" name="method" value="fullbody"><span>Фулбади</span></label>
+                            <label class="pill"><input type="radio" name="method" value="upperlower"><span>Верх / низ</span></label>
+                            <label class="pill"><input type="radio" name="method" value="split"><span>Сплит</span></label>
+                        </div>
+                    </div>
 
-                <fieldset>
-                    <legend>Доступный инвентарь</legend>
-                    <label><input name="equipment" type="checkbox" value="none"> Без инвентаря</label>
-                    <label><input name="equipment" type="checkbox" value="dumbbells"> Гантели</label>
-                    <label><input name="equipment" type="checkbox" value="resistance_bands"> Резиновые ленты</label>
-                    <label><input name="equipment" type="checkbox" value="bench"> Скамья</label>
-                </fieldset>
+                    <button class="primary wide" type="submit">Рассчитать КБЖУ и составить программу</button>
+                    <p id="profile-message" class="message wide" role="status" aria-live="polite"></p>
+                </form>
+            </div>
 
-                <button type="submit">Сохранить параметры</button>
-            </form>
+            <div>
+                <h2>Мой план</h2>
+                <div id="results"></div>
+            </div>
         </section>
 
-        <section id="my-plan" aria-labelledby="my-plan-title">
-            <h2 id="my-plan-title">Мой план</h2>
-
-            <section aria-labelledby="workout-plan-title">
-                <h3 id="workout-plan-title">Тренировки на неделю</h3>
-                <p>План тренировок пока не сформирован.</p>
-            </section>
-
-            <section aria-labelledby="nutrition-title">
-                <h3 id="nutrition-title">Рацион и КБЖУ</h3>
-                <dl>
-                    <div>
-                        <dt>Калории</dt>
-                        <dd>— ккал</dd>
-                    </div>
-                    <div>
-                        <dt>Белки</dt>
-                        <dd>— г</dd>
-                    </div>
-                    <div>
-                        <dt>Жиры</dt>
-                        <dd>— г</dd>
-                    </div>
-                    <div>
-                        <dt>Углеводы</dt>
-                        <dd>— г</dd>
-                    </div>
-                </dl>
-                <p>Это не медицинская рекомендация. При болях и заболеваниях обратитесь к врачу.</p>
-            </section>
-
-            <p>Это не медицинская рекомендация. При болях и заболеваниях обратитесь к врачу.</p>
-        </section>
-
+        <!-- 3. Справочник упражнений -->
         <section id="exercises" aria-labelledby="exercises-title">
             <h2 id="exercises-title">Справочник упражнений</h2>
-            <p>Упражнения и описания техники будут загружаться из справочника.</p>
+            <div id="exercise-list" class="exercises"></div>
+        </section>
+
+        <!-- 4. Спортивный помощник -->
+        <section id="assistant" aria-labelledby="assistant-title">
+            <h2 id="assistant-title">Спортивный помощник</h2>
+            <p class="muted">Отвечает только на вопросы о спорте: тренировки, упражнения, восстановление, питание для спорта.</p>
+            <p id="chat-mode" class="chat-mode" role="status"></p>
+            <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+            <div id="chat-chips" class="chips"></div>
+            <form id="chat-form" class="chat-form">
+                <input id="chat-input" type="text" maxlength="500" placeholder="Задай вопрос о спорте" aria-label="Вопрос помощнику" autocomplete="off">
+                <button id="chat-send" class="primary" type="submit">Спросить</button>
+            </form>
         </section>
     </main>
 
-    <footer>
-        <p>Тренажерный зал</p>
+    <footer class="footer">
+        <span>Это не медицинская рекомендация. При болях и заболеваниях обратитесь к врачу.</span>
     </footer>
 </body>
 
